@@ -1,0 +1,13 @@
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { Heart, Star, Check, Truck, ShieldCheck } from 'lucide-react'
+import type { Product } from '../types'
+import ProductGrid from '../components/ProductGrid'
+interface Props { products: Product[]; onAdd: (p: Product) => void; onWishlist: (p: Product, liked: boolean) => void; wishlistIds: number[] }
+export default function ProductDetailsPage({products,onAdd,onWishlist,wishlistIds}:Props){
+ const {id}=useParams(); const product=products.find(p=>p.id===Number(id)); const [qty,setQty]=useState(1); const [liked,setLiked]=useState(product ? wishlistIds.includes(product.id) : false)
+ if(!product)return <section className="page-section empty-state"><h2>Gift not found</h2><Link className="button button-dark" to="/gifts">Browse gifts</Link></section>
+ const add=()=>{for(let i=0;i<qty;i++)onAdd(product)}
+ const toggle=()=>{setLiked(!liked);onWishlist(product,!liked)}
+ return <section className="page-section"><div className="breadcrumbs"><Link to="/">Home</Link> / <Link to="/gifts">Gifts</Link> / {product.name}</div><div className="product-detail"><div className="detail-image"><img src={product.image} alt={product.name}/><span>{product.tag}</span></div><div className="detail-copy"><p className="script-kicker">♡ a gift she’ll remember ♡</p><p className="detail-category">{product.category}</p><h1>{product.name}</h1><div className="detail-rating"><Star size={15} fill="currentColor"/> {product.rating} <span>({product.reviews} reviews)</span></div><div className="detail-price">₹{product.price.toLocaleString('en-IN')} {product.oldPrice && <del>₹{product.oldPrice.toLocaleString('en-IN')}</del>}</div><p className="detail-description">{product.description}</p><ul className="detail-bullets">{product.details.map(d=><li key={d}><Check size={15}/>{d}</li>)}</ul><div className="detail-actions"><div className="qty-select"><button onClick={()=>setQty(Math.max(1,qty-1))}>−</button><b>{qty}</b><button onClick={()=>setQty(qty+1)}>+</button></div><button className="button button-dark" onClick={add}>Add to Bag · ₹{(product.price*qty).toLocaleString('en-IN')}</button><button className={`detail-heart ${liked?'liked':''}`} onClick={toggle}><Heart fill={liked?'currentColor':'none'}/></button></div><div className="detail-promises"><span><Truck/> Delivery details at checkout</span><span><ShieldCheck/> Secure checkout</span></div></div></div><div className="related-heading"><h2>You may also love</h2><p>More cute finds picked with love</p></div><ProductGrid products={products.filter(p=>p.id!==product.id).slice(0,4)} onAdd={onAdd} onWishlist={onWishlist} wishlistIds={wishlistIds}/></section>
+}

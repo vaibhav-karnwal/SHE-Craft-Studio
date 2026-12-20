@@ -1,0 +1,3 @@
+import { CheckCircle2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+export default function OrderSuccessPage(){return <section className="page-section empty-state success-page"><CheckCircle2 size={64}/><p className="script-kicker">♡ made with love ♡</p><h1>Thank you for your order!</h1><p>Your demo order has been placed successfully. No payment was processed.</p><Link className="button button-dark" to="/gifts">Continue shopping</Link></section>}

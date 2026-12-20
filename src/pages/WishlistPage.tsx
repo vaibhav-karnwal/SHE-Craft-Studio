@@ -1,0 +1,5 @@
+import { Link } from 'react-router-dom'
+import type { Product } from '../types'
+import ProductGrid from '../components/ProductGrid'
+interface Props { products:Product[]; onAdd:(p:Product)=>void; onWishlist:(p:Product,liked:boolean)=>void; wishlistIds:number[] }
+export default function WishlistPage({products,onAdd,onWishlist,wishlistIds}:Props){return <section className="page-section"><div className="page-hero"><p className="script-kicker">♡ saved with love ♡</p><h1>Your Wishlist</h1><p>All the little things you’ve fallen for.</p></div>{wishlistIds.length?<ProductGrid products={products.filter(p=>wishlistIds.includes(p.id))} onAdd={onAdd} onWishlist={onWishlist} wishlistIds={wishlistIds}/>:<div className="empty-state"><h2>No saved gifts just yet</h2><p>Tap the heart on any gift to save it here.</p><Link className="button button-dark" to="/gifts">Explore gifts</Link></div>}</section>}
